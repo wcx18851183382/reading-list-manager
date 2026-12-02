@@ -38,6 +38,7 @@ git push -u origin develop
 git push -u origin feature/domain-model
 git push -u origin feature/persistence
 git push -u origin feature/cli-interface
+git push -u origin feature/book-category-actions
 ```
 
 ## 3. Create the Production Branch
@@ -59,10 +60,10 @@ git checkout main
 git tag -a v1.0.0 -m "Release v1.0.0
 
 Features:
-- Book management (add, list, remove, update)
-- Hierarchical category system
+- Book management (add, list, remove, update, move between categories)
+- Hierarchical category system with category removal
 - Persistent JSON storage with atomic writes and backup
-- Full CLI interface
+- Full CLI interface with status filtering
 - 119 unit tests with 100% pass rate"
 
 git push origin v1.0.0
@@ -92,8 +93,7 @@ The clean clone must pass the build, all tests, Detekt, and Ktlint before submis
 
 ## Notes on the Workflow
 
-- Feature branches were integrated into `develop` with `--no-ff` merge commits, preserving
-  the per-feature history.
+- Each feature branch was opened as a GitHub Pull Request against `develop` and merged after review, preserving the per-feature history.
 - The build output directory is redirected to an ASCII-only path (`~/rlm-build-output`) to
   avoid a Windows native-encoding issue with non-ASCII project paths in the Gradle test
   worker. Build artifacts are not committed to the repository.

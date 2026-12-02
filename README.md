@@ -4,9 +4,9 @@ A command-line application written in Kotlin for managing a personal reading lis
 
 ## Features
 
-- **Book Management**: Add, list, remove, and update books
-- **Category System**: Organize books with hierarchical categories  
-- **Reading Progress**: Track status (TO_READ, READING, COMPLETED)
+- **Book Management**: Add, list, remove, update, and move books between categories
+- **Category System**: Organize books with hierarchical categories; remove a category and move its books back to the default category
+- **Reading Progress**: Track status (TO_READ, READING, COMPLETED); filter the book list by status
 - **Rating System**: Rate books 1-5 stars
 - **Notes**: Add personal notes to books
 - **Persistent Storage**: JSON-based storage with atomic writes and backup

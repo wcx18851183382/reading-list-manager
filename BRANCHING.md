@@ -18,18 +18,19 @@ This project uses a feature-branch workflow. Each feature was developed on a ded
 - **`feature/domain-model`**: Core domain model, data structures, and result/error types.
 - **`feature/persistence`**: File-based JSON storage, repository abstraction, backup and recovery.
 - **`feature/cli-interface`**: Service layer and Clikt command-line interface.
+- **`feature/book-category-actions`**: Move a book between categories, remove a category, and filter books by reading status.
 
-Feature branches were created from `develop` and merged back into `develop` with a
-`--no-ff` merge commit, so the per-feature integration history is preserved.
+Each feature branch was opened as a GitHub Pull Request against `develop`, reviewed for changes and test results, and merged back into `develop`, so the per-feature integration history is preserved.
 
 ## Integration History
 
 ```
 master (initial project scaffold)
   └─ develop
-       ├─ Merge feature/domain-model  (02c2a9e)
-       ├─ Merge feature/persistence   (0412c6e)
-       └─ Merge feature/cli-interface (90da442)
+       ├─ Pull Request #2  feature/domain-model
+       ├─ Pull Request #3  feature/persistence
+       ├─ Pull Request #4  feature/cli-interface
+       └─ Pull Request #5  feature/book-category-actions
 ```
 
 ## Release Process
