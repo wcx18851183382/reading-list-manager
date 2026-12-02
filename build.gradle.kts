@@ -14,6 +14,11 @@ plugins {
 group = "com.nuist.setu"
 version = "1.0.0"
 
+// Redirect build output to an ASCII-only path. On Windows the Gradle test-worker
+// argfile is decoded with the native encoding, which corrupts non-ASCII project
+// paths; keeping the build directory ASCII-only keeps the test classpath valid.
+layout.buildDirectory.set(file("${System.getProperty("user.home")}/rlm-build-output"))
+
 repositories {
     mavenCentral()
 }
