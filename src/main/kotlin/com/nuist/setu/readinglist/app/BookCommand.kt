@@ -5,6 +5,8 @@ import com.github.ajalt.clikt.core.subcommands
 import com.github.ajalt.clikt.parameters.arguments.argument
 import com.github.ajalt.clikt.parameters.options.default
 import com.github.ajalt.clikt.parameters.options.option
+import com.github.ajalt.clikt.parameters.options.required
+import com.github.ajalt.clikt.parameters.types.enum
 import com.github.ajalt.clikt.parameters.types.int
 import com.github.ajalt.clikt.parameters.types.long
 import com.nuist.setu.readinglist.domain.BookStatus
@@ -15,7 +17,7 @@ class BookCommand(private val service: ReadingListService) : CliktCommand(
     help = "Manage books in your reading list",
 ) {
     init {
-        subcommands(AddBook(service), ListBooks(service), RemoveBook(service), UpdateBook(service))
+        subcommands(AddBook(service), ListBooks(service), RemoveBook(service), UpdateBook(service), MoveBook(service))
     }
 
     override fun run() = Unit
@@ -44,8 +46,11 @@ class ListBooks(private val service: ReadingListService) : CliktCommand(
     name = "list",
     help = "List all books",
 ) {
+    private val status by option("--status", "-s", help = "Filter by reading status")
+        .enum<BookStatus>()
+
     override fun run() {
-        val books = service.listBooks()
+        val books = status?.let { service.listBooksByStatus(it) } ?: service.listBooks()
         if (books.isEmpty()) {
             echo("No books in your reading list.")
         } else {
@@ -84,14 +89,14 @@ class UpdateBook(private val service: ReadingListService) : CliktCommand(
 ) {
     private val isbn by argument(help = "ISBN number").long()
     private val status by option("--status", "-s", help = "Status: TO_READ, READING, COMPLETED")
+        .enum<BookStatus>()
     private val rating by option("--rating", "-r", help = "Rating (1-5)").int()
 
     override fun run() {
         status?.let {
-            val bookStatus = BookStatus.valueOf(it)
-            val result = service.updateBookStatus(isbn, bookStatus)
+            val result = service.updateBookStatus(isbn, it)
             if (result.isSuccess()) {
-                echo("✓ Status updated to $bookStatus")
+                echo("✓ Status updated to $it")
             } else {
                 echo("✗ Failed: ${(result as com.nuist.setu.readinglist.domain.Result.Failure).error}", err = true)
             }
@@ -104,6 +109,23 @@ class UpdateBook(private val service: ReadingListService) : CliktCommand(
             } else {
                 echo("✗ Failed: ${(result as com.nuist.setu.readinglist.domain.Result.Failure).error}", err = true)
             }
+        }
+    }
+}
+
+class MoveBook(private val service: ReadingListService) : CliktCommand(
+    name = "move",
+    help = "Move a book to another category",
+) {
+    private val isbn by argument(help = "ISBN number").long()
+    private val category by option("--category", "-c", help = "Target category").required()
+
+    override fun run() {
+        val result = service.moveBookToCategory(isbn, category)
+        if (result.isSuccess()) {
+            echo("✓ Book moved to $category")
+        } else {
+            echo("✗ Failed: ${(result as com.nuist.setu.readinglist.domain.Result.Failure).error}", err = true)
         }
     }
 }
