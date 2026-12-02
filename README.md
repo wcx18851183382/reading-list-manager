@@ -168,6 +168,16 @@ Data is stored in `~/.reading-list/reading-list.json` with:
 - **Coverage**: JaCoCo
 - **Distribution**: Shadow plugin for fat JAR
 
+## Reflection
+
+Using this toolchain changed how the work is done in a few concrete ways:
+
+- **Version control first.** Keeping every change on a feature branch with conventional commits makes the history readable; a reviewer can follow how each layer was added instead of seeing one final upload.
+- **Reproducible builds.** The committed Gradle wrapper and pinned dependency versions mean the same build can be reproduced from a clean clone, rather than relying on whatever is installed on one machine.
+- **Tests as a safety net.** Writing tests for domain rules, persistence, service logic and CLI parsing lets changes be made with confidence; the JaCoCo report shows which behaviour is actually covered.
+- **Automated quality checks.** Detekt and Ktlint catch style and likely defects early, so review time is spent on design rather than formatting.
+- **Layers keep concerns separate.** The domain, persistence, service and CLI layers communicate through simple interfaces, which made each part easier to test and reason about.
+
 ## Author
 
 Wang Chenxu (202583930022)  
