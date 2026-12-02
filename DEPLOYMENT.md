@@ -7,13 +7,13 @@ All features are complete, tested, and pass static analysis.
 **Branches:**
 - `master` - initial project scaffold
 - `develop` - integration branch containing all merged features
-- `feature/domain-model`, `feature/persistence`, `feature/cli-interface` - feature branches merged into `develop`
+- `feature/domain-model`, `feature/persistence`, `feature/cli-interface`, `feature/book-category-actions` - feature branches merged into `develop`
 
 **Verified locally:**
 - `gradlew clean build` succeeds
-- 110 unit tests pass (0 failures, 0 errors)
+- 119 unit tests pass (0 failures, 0 errors)
 - Detekt: 0 unresolved findings; Ktlint: 0 violations
-- JaCoCo line coverage: 82.7%
+- JaCoCo line coverage: 86.0% (branch 81.6%)
 
 ## 1. Create the GitHub Repository
 
@@ -63,7 +63,7 @@ Features:
 - Hierarchical category system
 - Persistent JSON storage with atomic writes and backup
 - Full CLI interface
-- 110 unit tests with 100% pass rate"
+- 119 unit tests with 100% pass rate"
 
 git push origin v1.0.0
 ```

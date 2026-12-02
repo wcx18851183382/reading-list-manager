@@ -19,7 +19,7 @@ A command-line application written in Kotlin for managing a personal reading lis
 - **Persistence Layer**: Repository pattern with file-based storage
 - **Service Layer**: Business logic coordination
 - **CLI Layer**: Command-line interface using Clikt
-- **Testing**: 110 unit tests with JUnit 5 + Kotest
+- **Testing**: 119 unit tests with JUnit 5 + Kotest
 
 ## Prerequisites
 
@@ -46,8 +46,8 @@ gradlew.bat clean build
 # Using Gradle (recommended during development)
 ./gradlew run --args="<command>"
 
-# Or use the shadow JAR
-java -jar build/libs/reading-list-manager.jar <command>
+# Or use the shadow JAR (located under the build output directory, libs/)
+java -jar <build-output-dir>/libs/reading-list-manager.jar <command>
 ```
 
 ## Usage Examples
@@ -102,7 +102,7 @@ reading-list-manager/
 │   │   ├── service/          # Business logic
 │   │   ├── app/              # CLI application
 │   │   └── exception/        # Exception hierarchy
-│   └── test/kotlin/          # Test suite (110 tests)
+│   └── test/kotlin/          # Test suite (119 tests)
 ├── config/detekt/            # Static analysis config
 ├── gradle/wrapper/           # Gradle wrapper
 ├── build.gradle.kts          # Build configuration
@@ -116,9 +116,10 @@ reading-list-manager/
 This project uses a feature-branch workflow: each feature was developed on its own `feature/*` branch and integrated into `develop`. See [BRANCHING.md](BRANCHING.md) for the branch model.
 
 **Features:**
-- ✅ Domain Model (`feature/domain-model`)
-- ✅ Persistence Layer (`feature/persistence`)
-- ✅ CLI Interface (`feature/cli-interface`)
+- Domain Model (`feature/domain-model`)
+- Persistence Layer (`feature/persistence`)
+- CLI Interface (`feature/cli-interface`)
+- Book Category Actions (`feature/book-category-actions`, merged via PR #5)
 
 ## Testing
 

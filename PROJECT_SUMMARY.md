@@ -26,16 +26,21 @@
 - `ReadingListService` 业务协调层
 - Clikt 命令：`book add/list/remove/update`、`category add/list`、`stats`
 
+### 5. Book Category Actions（分支 `feature/book-category-actions`）
+- `book move`：书籍在分类之间移动
+- `category remove`：删除分类，内部书籍回退到默认分类
+- `book list --status`：按阅读状态筛选书籍
+
 ## 项目统计（实测）
 
 | 指标 | 数量 |
 |------|------|
-| 源代码 | 13 个 Kotlin 文件，916 行 |
-| 测试代码 | 8 个 Kotlin 文件，1139 行 |
-| 总测试数 | 110 个，100% 通过 |
-| 行覆盖率（JaCoCo） | 82.7% |
-| 分支覆盖率 | 77.8% |
-| 特性分支 | 3 个 |
+| 源代码 | 13 个 Kotlin 文件，1128 行 |
+| 测试代码 | 8 个 Kotlin 文件，1550 行 |
+| 总测试数 | 119 个，100% 通过 |
+| 行覆盖率（JaCoCo） | 86.0% |
+| 分支覆盖率 | 81.6% |
+| 特性分支 | 4 个 |
 | 静态分析 | Detekt 0 findings，Ktlint 0 violations |
 
 ### 测试分布
@@ -48,20 +53,21 @@
 | ResultTest | 17 |
 | FileStorageTest | 9 |
 | ReadingListRepositoryTest | 9 |
-| ReadingListServiceTest | 14 |
-| CliCommandsTest | 8 |
+| ReadingListServiceTest | 19 |
+| CliCommandsTest | 12 |
 
 ## Git 分支结构
 
 ```
 master (初始脚手架)
   └─ develop
-       ├─ Merge feature/domain-model   (02c2a9e)
-       ├─ Merge feature/persistence    (0412c6e)
-       └─ Merge feature/cli-interface  (90da442)
+       ├─ PR #2  feature/domain-model
+       ├─ PR #3  feature/persistence
+       ├─ PR #4  feature/cli-interface
+       └─ PR #5  feature/book-category-actions
 ```
 
-特性分支通过 `--no-ff` 合并进入 `develop`，保留每个特性的集成历史。
+4 个特性分支分别通过 GitHub Pull Request 合并进入 `develop`，保留每个特性的集成历史。
 
 ## 核心技术亮点
 
