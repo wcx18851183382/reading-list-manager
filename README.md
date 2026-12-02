@@ -19,7 +19,7 @@ A command-line application written in Kotlin for managing a personal reading lis
 - **Persistence Layer**: Repository pattern with file-based storage
 - **Service Layer**: Business logic coordination
 - **CLI Layer**: Command-line interface using Clikt
-- **Testing**: 88+ unit tests with JUnit 5 + Kotest
+- **Testing**: 110 unit tests with JUnit 5 + Kotest
 
 ## Prerequisites
 
@@ -47,7 +47,7 @@ gradlew.bat clean build
 ./gradlew run --args="<command>"
 
 # Or use the shadow JAR
-java -jar build/libs/reading-list-manager-1.0.0-all.jar <command>
+java -jar build/libs/reading-list-manager.jar <command>
 ```
 
 ## Usage Examples
@@ -102,7 +102,7 @@ reading-list-manager/
 │   │   ├── service/          # Business logic
 │   │   ├── app/              # CLI application
 │   │   └── exception/        # Exception hierarchy
-│   └── test/kotlin/          # Test suite (88+ tests)
+│   └── test/kotlin/          # Test suite (110 tests)
 ├── config/detekt/            # Static analysis config
 ├── gradle/wrapper/           # Gradle wrapper
 ├── build.gradle.kts          # Build configuration
@@ -113,12 +113,12 @@ reading-list-manager/
 
 ## Development Workflow
 
-This project follows a feature-branch workflow with pull requests. See [BRANCHING.md](BRANCHING.md) for details.
+This project uses a feature-branch workflow: each feature was developed on its own `feature/*` branch and integrated into `develop`. See [BRANCHING.md](BRANCHING.md) for the branch model.
 
-**Completed Features:**
-- ✅ Domain Model (PR #1)
-- ✅ Persistence Layer (PR #2)
-- ✅ CLI Interface (PR #3)
+**Features:**
+- ✅ Domain Model (`feature/domain-model`)
+- ✅ Persistence Layer (`feature/persistence`)
+- ✅ CLI Interface (`feature/cli-interface`)
 
 ## Testing
 
@@ -129,8 +129,8 @@ This project follows a feature-branch workflow with pull requests. See [BRANCHIN
 # Run with coverage report
 ./gradlew test jacocoTestReport
 
-# View coverage report
-open build/reports/jacoco/test/html/index.html
+# View coverage report (build output is under ~/rlm-build-output on this machine)
+open ~/rlm-build-output/reports/jacoco/test/html/index.html
 ```
 
 ## Static Analysis
@@ -145,6 +145,10 @@ open build/reports/jacoco/test/html/index.html
 # Auto-fix Ktlint issues
 ./gradlew ktlintFormat
 ```
+
+### Suppressions
+
+Two `@Suppress("TooGenericExceptionCaught")` annotations are used in the persistence layer (`FileStorage`, `FileBasedReadingListRepository`). They are intentional: the persistence boundary catches IO and serialization exceptions of varying types, wraps them into a typed `PersistenceException` / `Result.Failure`, and prevents low-level exceptions from leaking into the CLI layer. No other Detekt or Ktlint suppression is used.
 
 ## Data Storage
 

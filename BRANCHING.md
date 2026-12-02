@@ -2,63 +2,42 @@
 
 ## Overview
 
-This project follows a feature-branch workflow with pull requests for code review and integration.
+This project uses a feature-branch workflow. Each feature was developed on a dedicated
+`feature/*` branch and then integrated into the integration branch `develop`.
 
 ## Branch Structure
 
-### Main Branches
+### Long-lived Branches
 
-- **`main`**: The production-ready branch. All code on `main` has passed review, testing, and analysis.
-- **`develop`**: The integration branch where features are merged before going to `main`.
+- **`main`**: Production-ready branch. It points to the final `develop` state after all
+  features were integrated, tested, and passed static analysis.
+- **`develop`**: Integration branch where feature branches are merged before release.
 
-### Supporting Branches
+### Feature Branches
 
-- **`feature/*`**: Feature branches for developing new functionality
-  - Created from: `develop`
-  - Merged back to: `develop` via pull request
-  - Naming convention: `feature/short-description` (e.g., `feature/domain-model`, `feature/persistence`)
+- **`feature/domain-model`**: Core domain model, data structures, and result/error types.
+- **`feature/persistence`**: File-based JSON storage, repository abstraction, backup and recovery.
+- **`feature/cli-interface`**: Service layer and Clikt command-line interface.
 
-## Workflow
+Feature branches were created from `develop` and merged back into `develop` with a
+`--no-ff` merge commit, so the per-feature integration history is preserved.
 
-1. **Create a feature branch** from `develop`:
-   ```bash
-   git checkout develop
-   git pull origin develop
-   git checkout -b feature/new-feature
-   ```
+## Integration History
 
-2. **Develop and commit** your changes:
-   ```bash
-   git add .
-   git commit -m "feat: Add new feature"
-   ```
-
-3. **Push to remote** and **create a pull request**:
-   ```bash
-   git push -u origin feature/new-feature
-   ```
-   Then create a PR on GitHub from `feature/new-feature` to `develop`.
-
-4. **Code review**: The PR must be reviewed and approved before merging.
-
-5. **Merge**: Once approved and all checks pass, merge the PR into `develop`.
-
-6. **Delete the feature branch** after merging (optional but recommended).
-
-## Pull Request Requirements
-
-- Clear title and description
-- All tests must pass
-- Static analysis must pass with no unresolved findings
-- At least one approval required
+```
+master (initial project scaffold)
+  └─ develop
+       ├─ Merge feature/domain-model  (02c2a9e)
+       ├─ Merge feature/persistence   (0412c6e)
+       └─ Merge feature/cli-interface (90da442)
+```
 
 ## Release Process
 
-When ready to release:
-
-1. Merge `develop` into `main` via pull request
-2. Tag the release on `main`: `git tag -a v1.0.0 -m "Release v1.0.0"`
-3. Push the tag: `git push origin v1.0.0`
+1. Ensure `develop` passes `clean build`, all tests, Detekt, and Ktlint.
+2. Point `main` at the final `develop` commit.
+3. Tag the release on `main`: `git tag -a v1.0.0 -m "Release v1.0.0"`.
+4. Push the tag and publish the GitHub Release.
 
 ## Commit Message Conventions
 
