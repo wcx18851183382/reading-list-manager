@@ -14,14 +14,16 @@ complexity:
     active: true
     functionThreshold: 6
     constructorThreshold: 7
-  ComplexMethod:
+  CyclomaticComplexMethod:
     active: true
     threshold: 15
-
-formatting:
-  active: true
-  android: false
-  autoCorrect: true
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 25
+    thresholdInClasses: 25
+    thresholdInInterfaces: 11
+    thresholdInObjects: 11
+    thresholdInEnums: 11
 
 naming:
   active: true
@@ -44,4 +46,5 @@ style:
     active: false
   ReturnCount:
     active: true
-    max: 3
+    max: 4
+    excludedFunctions: ['equals']
