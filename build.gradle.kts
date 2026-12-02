@@ -115,6 +115,10 @@ tasks.register("runAnalysis") {
     dependsOn("ktlintCheck", "detekt")
 }
 
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification)
+}
+
 tasks.build {
     dependsOn(tasks.shadowJar)
 }
