@@ -68,6 +68,16 @@ class ReadingListService(private val repository: ReadingListRepository) {
 
     fun searchBooks(query: String): List<Book> = readingList.searchBooks(query)
 
+    fun listBooksByStatus(status: BookStatus): List<Book> = readingList.getBooksByStatus(status)
+
+    fun moveBookToCategory(isbn: Long, category: String): Result<Book> {
+        val result = readingList.moveBookToCategory(isbn, category)
+        if (result.isSuccess()) {
+            save()
+        }
+        return result
+    }
+
     // Category operations
     fun addCategory(name: String, description: String? = null, parent: String? = null): Result<Category> {
         val category = Category(name, description, parent)
@@ -81,6 +91,14 @@ class ReadingListService(private val repository: ReadingListRepository) {
     fun listCategories(): List<Category> = readingList.getAllCategories()
 
     fun getRootCategories(): List<Category> = readingList.getRootCategories()
+
+    fun removeCategory(name: String): Result<Category> {
+        val result = readingList.removeCategory(name)
+        if (result.isSuccess()) {
+            save()
+        }
+        return result
+    }
 
     // Statistics
     fun getStatistics(): Map<String, Int> = readingList.getStatistics()

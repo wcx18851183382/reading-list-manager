@@ -168,6 +168,53 @@ class ReadingListServiceTest {
     }
 
     @Test
+    fun `should move a book to another category`() {
+        service.addBook("Clean Code", "Martin", 123L, "Programming")
+
+        val result = service.moveBookToCategory(123L, "Fiction")
+
+        result.isSuccess() shouldBe true
+        service.listBooks().first().category shouldBe "Fiction"
+    }
+
+    @Test
+    fun `should fail to move a missing book`() {
+        val result = service.moveBookToCategory(999L, "Fiction")
+
+        result.isFailure() shouldBe true
+    }
+
+    @Test
+    fun `should remove a category and move its books to uncategorized`() {
+        service.addBook("Clean Code", "Martin", 123L, "Programming")
+
+        val result = service.removeCategory("Programming")
+
+        result.isSuccess() shouldBe true
+        service.listCategories().none { it.name == "Programming" } shouldBe true
+        service.listBooks().first().category shouldBe "Uncategorized"
+    }
+
+    @Test
+    fun `should fail to remove a missing category`() {
+        val result = service.removeCategory("NoSuchCategory")
+
+        result.isFailure() shouldBe true
+    }
+
+    @Test
+    fun `should filter books by status`() {
+        service.addBook("A", "Author", 1L)
+        service.addBook("B", "Author", 2L)
+        service.updateBookStatus(2L, BookStatus.READING)
+
+        val reading = service.listBooksByStatus(BookStatus.READING)
+
+        reading.size shouldBe 1
+        reading.first().isbn shouldBe 2L
+    }
+
+    @Test
     fun `should persist changes and reload them from storage`() {
         service.addBook("Clean Code", "Robert Martin", 123L)
         service.addCategory("Programming")

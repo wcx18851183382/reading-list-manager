@@ -11,7 +11,7 @@ class CategoryCommand(private val service: ReadingListService) : CliktCommand(
     help = "Manage categories",
 ) {
     init {
-        subcommands(AddCategory(service), ListCategories(service))
+        subcommands(AddCategory(service), ListCategories(service), RemoveCategory(service))
     }
 
     override fun run() = Unit
@@ -50,6 +50,22 @@ class ListCategories(private val service: ReadingListService) : CliktCommand(
                 echo("$indent${category.name}")
                 category.description?.let { echo("    $it") }
             }
+        }
+    }
+}
+
+class RemoveCategory(private val service: ReadingListService) : CliktCommand(
+    name = "remove",
+    help = "Remove a category; its books move to Uncategorized",
+) {
+    private val name by argument(help = "Category name")
+
+    override fun run() {
+        val result = service.removeCategory(name)
+        if (result.isSuccess()) {
+            echo("✓ Category removed: $name")
+        } else {
+            echo("✗ Failed: ${(result as com.nuist.setu.readinglist.domain.Result.Failure).error}", err = true)
         }
     }
 }

@@ -119,4 +119,49 @@ class CliCommandsTest {
         command.parse(emptyList())
         command.run()
     }
+
+    @Test
+    fun `move book command moves the book to the target category`() {
+        service.addBook("Clean Code", "Robert Martin", 123L, "Programming")
+        val command = MoveBook(service)
+
+        command.parse(listOf("123", "--category", "Fiction"))
+        command.run()
+
+        service.listBooks().first().category shouldBe "Fiction"
+    }
+
+    @Test
+    fun `remove category command removes the category`() {
+        service.addBook("Clean Code", "Robert Martin", 123L, "Programming")
+        val command = RemoveCategory(service)
+
+        command.parse(listOf("Programming"))
+        command.run()
+
+        service.listCategories().none { it.name == "Programming" } shouldBe true
+    }
+
+    @Test
+    fun `list books filtered by status returns only matching books`() {
+        service.addBook("To Read", "Author", 1L)
+        service.addBook("Reading", "Author", 2L)
+        service.updateBookStatus(2L, BookStatus.READING)
+
+        val command = ListBooks(service)
+        command.parse(listOf("--status", "READING"))
+        command.run()
+
+        service.listBooksByStatus(BookStatus.READING).size shouldBe 1
+    }
+
+    @Test
+    fun `update book rejects an invalid status string`() {
+        service.addBook("Clean Code", "Robert Martin", 123L)
+        val command = UpdateBook(service)
+
+        assertThrows<UsageError> {
+            command.parse(listOf("123", "--status", "NOT_A_STATUS"))
+        }
+    }
 }
