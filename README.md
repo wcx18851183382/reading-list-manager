@@ -119,13 +119,18 @@ reading-list-manager/
 
 ## Development Workflow
 
-This project uses a feature-branch workflow: each feature was developed on its own `feature/*` branch and integrated into `develop`. See [BRANCHING.md](BRANCHING.md) for the branch model.
+This project uses a branch-per-change workflow: each feature was developed on its own `feature/*` branch, and a later fix was handled on a dedicated `fix/*` branch, before being integrated into `develop`. See [BRANCHING.md](BRANCHING.md) for the branch model.
 
-**Features:**
-- Domain Model (`feature/domain-model`)
-- Persistence Layer (`feature/persistence`)
-- CLI Interface (`feature/cli-interface`)
-- Book Category Actions (`feature/book-category-actions`, merged via PR #5)
+**Feature branches (merged via pull requests):**
+- Domain Model (`feature/domain-model`, PR #2)
+- Persistence Layer (`feature/persistence`, PR #3)
+- CLI Interface (`feature/cli-interface`, PR #4)
+- Book Category Actions (`feature/book-category-actions`, PR #5)
+
+**Fix branch:**
+- CLI Error Handling (`fix/cli-error-handling`, PR #6) — search and notes wired into the CLI, validation and persistence failures surfaced as `Result.Failure`, ISBN-keyed book index, trimmed exception hierarchy.
+
+The history contains 27 commits integrated through pull requests #2 to #6.
 
 ## Testing
 
@@ -196,7 +201,7 @@ The following open-source libraries and tools are used in this project. Versions
 
 Using this toolchain changed how the work is done in a few concrete ways:
 
-- **Version control first.** Keeping every change on a feature branch with conventional commits makes the history readable; a reviewer can follow how each layer was added instead of seeing one final upload.
+- **Version control first.** Splitting changes into per-branch commits with conventional commit messages keeps the work organised, instead of handing in one final upload of finished code.
 - **Reproducible builds.** The committed Gradle wrapper and pinned dependency versions mean the same build can be reproduced from a clean clone, rather than relying on whatever is installed on one machine.
 - **Tests as a safety net.** Writing tests for domain rules, persistence, service logic and CLI parsing lets changes be made with confidence; the JaCoCo report shows which behaviour is actually covered.
 - **Automated quality checks.** Detekt and Ktlint catch style and likely defects early, so review time is spent on design rather than formatting.

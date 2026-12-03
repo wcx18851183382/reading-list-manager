@@ -22,15 +22,21 @@
 - `ReadingListRepository` 接口与 `FileBasedReadingListRepository` 文件实现
 - JSON 序列化
 
-### 4. CLI Interface（分支 `feature/cli-interface`）
+### 4. CLI Interface（分支 `feature/cli-interface`，PR #4）
 - `ReadingListService` 业务协调层
-- Clikt 命令：`book add/list/remove/update/move/search`、`category add/list/remove`、`stats`
-- `book update` 支持 `--status`、`--rating`、`--notes` 三个选项
+- Clikt 基础命令：`book add/list/remove/update`、`category add/list`、`stats`
+- `book update` 支持 `--status`、`--rating` 两个选项
 
-### 5. Book Category Actions（分支 `feature/book-category-actions`）
+### 5. Book Category Actions（分支 `feature/book-category-actions`，PR #5）
 - `book move`：书籍在分类之间移动
 - `category remove`：删除分类，内部书籍回退到默认分类
 - `book list --status`：按阅读状态筛选书籍
+
+### 6. CLI Error Handling（分支 `fix/cli-error-handling`，PR #6）
+- 接入 `book search` 命令（按标题/作者不区分大小写检索）
+- `book update` 增加 `--notes` 选项
+- 校验失败与持久化失败统一以 `Result.Failure` 返回，不再静默吞错
+- 书籍改为按 ISBN 键索引（`MutableMap`），精简未使用的异常类
 
 ## 项目统计（实测）
 
@@ -42,7 +48,7 @@
 | 行覆盖率（JaCoCo） | 87.9% |
 | 分支覆盖率 | 77.8% |
 | 指令覆盖率 | 88.2% |
-| 特性分支 | 4 个 |
+| 特性分支 | 4 个（另有 1 个修复分支） |
 | 静态分析 | Detekt 0 findings，Ktlint 0 violations |
 
 ### 测试分布
@@ -70,7 +76,7 @@ master (初始脚手架)
        └─ PR #6  fix/cli-error-handling
 ```
 
-4 个特性分支分别通过 GitHub Pull Request 合并进入 `develop`，保留每个特性的集成历史。
+4 个特性分支与 1 个修复分支分别通过 GitHub Pull Request 合并进入 `develop`（PR #2–#6），保留每次变更的集成历史。
 
 ## 核心技术亮点
 
@@ -81,7 +87,7 @@ master (初始脚手架)
 
 ## 提交要点
 
-- 清晰的 Conventional Commits 提交历史
+- 按 Conventional Commits 规范组织的提交历史
 - README、BRANCHING、DEPLOYMENT 文档齐全
 - 干净克隆可 `clean build` 通过
 

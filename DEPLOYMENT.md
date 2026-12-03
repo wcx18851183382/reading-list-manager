@@ -8,12 +8,13 @@ All features are complete, tested, and pass static analysis.
 - `master` - initial project scaffold
 - `develop` - integration branch containing all merged features
 - `feature/domain-model`, `feature/persistence`, `feature/cli-interface`, `feature/book-category-actions` - feature branches merged into `develop`
+- `fix/cli-error-handling` - fix branch merged into `develop` (PR #6)
 
 **Verified locally:**
 - `gradlew clean build` succeeds
 - 129 unit tests pass (0 failures, 0 errors)
 - Detekt: 0 unresolved findings; Ktlint: 0 violations
-- JaCoCo line coverage: 87.9% (branch 77.8%)
+- JaCoCo coverage: line 87.9%, instruction 88.2%, branch 77.8%; the 80% quality-gate threshold applies to instruction coverage.
 
 ## 1. Create the GitHub Repository
 
@@ -39,6 +40,7 @@ git push -u origin feature/domain-model
 git push -u origin feature/persistence
 git push -u origin feature/cli-interface
 git push -u origin feature/book-category-actions
+git push -u origin fix/cli-error-handling
 ```
 
 ## 3. Create the Production Branch
@@ -93,7 +95,7 @@ The clean clone must pass the build, all tests, Detekt, and Ktlint before submis
 
 ## Notes on the Workflow
 
-- Each feature branch was opened as a GitHub Pull Request against `develop` and merged after review, preserving the per-feature history.
+- Each feature branch and the fix branch was opened as a GitHub Pull Request against `develop` and merged after the local test and analysis checks passed, preserving the per-change history.
 - The build output directory is redirected to an ASCII-only path (`~/rlm-build-output`) to
   avoid a Windows native-encoding issue with non-ASCII project paths in the Gradle test
   worker. Build artifacts are not committed to the repository.

@@ -2,8 +2,8 @@
 
 ## Overview
 
-This project uses a feature-branch workflow. Each feature was developed on a dedicated
-`feature/*` branch and then integrated into the integration branch `develop`.
+This project uses a branch-per-change workflow. Each feature was developed on a dedicated
+`feature/*` branch, and a later fix was handled on a `fix/*` branch, before integration into the integration branch `develop`.
 
 ## Branch Structure
 
@@ -13,7 +13,7 @@ This project uses a feature-branch workflow. Each feature was developed on a ded
   features were integrated, tested, and passed static analysis.
 - **`develop`**: Integration branch where feature branches are merged before release.
 
-### Feature Branches
+### Feature and Fix Branches
 
 - **`feature/domain-model`**: Core domain model, data structures, and result/error types.
 - **`feature/persistence`**: File-based JSON storage, repository abstraction, backup and recovery.
@@ -21,7 +21,7 @@ This project uses a feature-branch workflow. Each feature was developed on a ded
 - **`feature/book-category-actions`**: Move a book between categories, remove a category, and filter books by reading status.
 - **`fix/cli-error-handling`**: Wire search and notes into the CLI, return validation and persistence failures as `Result.Failure`, index books by ISBN, and remove unused exception classes.
 
-Each feature branch was opened as a GitHub Pull Request against `develop`, reviewed for changes and test results, and merged back into `develop`, so the per-feature integration history is preserved.
+Each feature branch and the fix branch was opened as a GitHub Pull Request against `develop`, checked against the local test and analysis results, and merged back into `develop`, so the per-change integration history is preserved.
 
 ## Integration History
 
