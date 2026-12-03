@@ -4,7 +4,7 @@ A command-line application written in Kotlin for managing a personal reading lis
 
 ## Features
 
-- **Book Management**: Add, list, remove, update, and move books between categories
+- **Book Management**: Add, list, remove, update, move and search books
 - **Category System**: Organize books with hierarchical categories; remove a category and move its books back to the default category
 - **Reading Progress**: Track status (TO_READ, READING, COMPLETED); filter the book list by status
 - **Rating System**: Rate books 1-5 stars
@@ -19,7 +19,7 @@ A command-line application written in Kotlin for managing a personal reading lis
 - **Persistence Layer**: Repository pattern with file-based storage
 - **Service Layer**: Business logic coordination
 - **CLI Layer**: Command-line interface using Clikt
-- **Testing**: 119 unit tests with JUnit 5 + Kotest
+- **Testing**: 129 unit tests with JUnit 5 + Kotest
 
 ## Prerequisites
 
@@ -67,6 +67,12 @@ reading-list book update 9780132350884 --status READING
 # Rate a book
 reading-list book update 9780132350884 --rating 5
 
+# Add or update notes for a book
+reading-list book update 9780132350884 --notes "Re-read chapter two"
+
+# Search books by title or author
+reading-list book search "martin"
+
 # Remove a book
 reading-list book remove 9780132350884
 ```
@@ -102,7 +108,7 @@ reading-list-manager/
 │   │   ├── service/          # Business logic
 │   │   ├── app/              # CLI application
 │   │   └── exception/        # Exception hierarchy
-│   └── test/kotlin/          # Test suite (119 tests)
+│   └── test/kotlin/          # Test suite (129 tests)
 ├── config/detekt/            # Static analysis config
 ├── gradle/wrapper/           # Gradle wrapper
 ├── build.gradle.kts          # Build configuration

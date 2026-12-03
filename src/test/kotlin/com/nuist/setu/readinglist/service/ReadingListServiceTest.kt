@@ -1,7 +1,10 @@
 package com.nuist.setu.readinglist.service
 
 import com.nuist.setu.readinglist.domain.BookStatus
+import com.nuist.setu.readinglist.domain.ReadingList
+import com.nuist.setu.readinglist.domain.Result
 import com.nuist.setu.readinglist.persistence.FileBasedReadingListRepository
+import com.nuist.setu.readinglist.persistence.ReadingListRepository
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
@@ -224,5 +227,80 @@ class ReadingListServiceTest {
 
         reloaded.listBooks().size shouldBe 1
         reloaded.listCategories().size shouldBe 2
+    }
+
+    @Test
+    fun `should reject blank title as a failure result without throwing`() {
+        val result = service.addBook("", "Author", 123L)
+
+        result.isFailure() shouldBe true
+        service.listBooks() shouldBe emptyList()
+    }
+
+    @Test
+    fun `should reject blank author as a failure result without throwing`() {
+        val result = service.addBook("Title", "   ", 123L)
+
+        result.isFailure() shouldBe true
+        service.listBooks() shouldBe emptyList()
+    }
+
+    @Test
+    fun `should reject non-positive ISBN as a failure result without throwing`() {
+        val result = service.addBook("Title", "Author", 0L)
+
+        result.isFailure() shouldBe true
+        service.listBooks() shouldBe emptyList()
+    }
+
+    @Test
+    fun `should update book notes`() {
+        service.addBook("Clean Code", "Martin", 123L)
+
+        val result = service.updateBookNotes(123L, "Re-read chapter two")
+
+        result.isSuccess() shouldBe true
+        service.listBooks().first().notes shouldBe "Re-read chapter two"
+    }
+
+    @Test
+    fun `should persist notes and reload them from storage`() {
+        service.addBook("Clean Code", "Martin", 123L)
+        service.updateBookNotes(123L, "Solid notes")
+
+        val reloaded = ReadingListService(repository)
+
+        reloaded.listBooks().first().notes shouldBe "Solid notes"
+    }
+
+    @Test
+    fun `should register default category after removing a category`() {
+        service.addBook("Clean Code", "Martin", 123L, "Programming")
+
+        service.removeCategory("Programming")
+
+        val categories = service.listCategories()
+        categories.any { it.name == "Uncategorized" } shouldBe true
+        service.listBooks().first().category shouldBe "Uncategorized"
+    }
+
+    @Test
+    fun `should report failure when saving fails instead of silent success`() {
+        val failingRepository = object : ReadingListRepository {
+            override fun save(readingList: ReadingList): Result<Unit> =
+                Result.failure("Simulated write failure")
+
+            override fun load(): Result<ReadingList> = repository.load()
+
+            override fun exists(): Boolean = repository.exists()
+
+            override fun delete(): Result<Unit> = repository.delete()
+        }
+        val failingService = ReadingListService(failingRepository)
+
+        val result = failingService.addBook("Clean Code", "Martin", 123L)
+
+        result.isFailure() shouldBe true
+        (result as Result.Failure).error shouldBe "Simulated write failure"
     }
 }

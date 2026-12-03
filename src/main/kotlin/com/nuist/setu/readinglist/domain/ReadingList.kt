@@ -5,12 +5,12 @@ import kotlinx.serialization.Serializable
 /**
  * Main container for managing books and categories.
  * Uses two non-trivial data structures:
- * - MutableSet<Book> for O(1) lookup and automatic deduplication by ISBN
+ * - MutableMap<Long, Book> keyed by ISBN: O(1) lookup and automatic deduplication by ISBN
  * - MutableMap<String, Category> (TreeMap) for alphabetically sorted categories
  */
 @Serializable
 data class ReadingList(
-    private val books: MutableSet<Book> = mutableSetOf(),
+    private val books: MutableMap<Long, Book> = mutableMapOf(),
     private val categories: MutableMap<String, Category> = sortedMapOf(),
 ) {
 
@@ -18,38 +18,35 @@ data class ReadingList(
 
     /**
      * Adds a book to the reading list.
-     * @throws DuplicateBookException if a book with the same ISBN already exists.
+     * Returns [Result.Failure] if a book with the same ISBN already exists.
      */
     fun addBook(book: Book): Result<Book> {
-        if (books.any { it.isbn == book.isbn }) {
+        if (books.containsKey(book.isbn)) {
             return Result.failure("Book with ISBN ${book.isbn} already exists")
         }
 
         // Auto-create category if it doesn't exist
-        if (!categories.containsKey(book.category)) {
-            categories[book.category] = Category(book.category)
-        }
+        ensureCategory(book.category)
 
-        books.add(book)
+        books[book.isbn] = book
         return Result.success(book)
     }
 
     /**
      * Removes a book by ISBN.
-     * @throws BookNotFoundException if the book doesn't exist.
+     * Returns [Result.Failure] if the book doesn't exist.
      */
     fun removeBook(isbn: Long): Result<Book> {
-        val book = books.find { it.isbn == isbn }
+        val book = books.remove(isbn)
             ?: return Result.failure("Book with ISBN $isbn not found")
 
-        books.remove(book)
         return Result.success(book)
     }
 
     /**
      * Finds a book by ISBN.
      */
-    fun findBook(isbn: Long): Book? = books.find { it.isbn == isbn }
+    fun findBook(isbn: Long): Book? = books[isbn]
 
     /**
      * Updates a book's status.
@@ -58,9 +55,8 @@ data class ReadingList(
         val book = findBook(isbn)
             ?: return Result.failure("Book with ISBN $isbn not found")
 
-        books.remove(book)
         val updated = book.withStatus(status)
-        books.add(updated)
+        books[isbn] = updated
         return Result.success(updated)
     }
 
@@ -75,9 +71,8 @@ data class ReadingList(
         val book = findBook(isbn)
             ?: return Result.failure("Book with ISBN $isbn not found")
 
-        books.remove(book)
         val updated = book.withRating(rating)
-        books.add(updated)
+        books[isbn] = updated
         return Result.success(updated)
     }
 
@@ -88,9 +83,8 @@ data class ReadingList(
         val book = findBook(isbn)
             ?: return Result.failure("Book with ISBN $isbn not found")
 
-        books.remove(book)
         val updated = book.withNotes(notes)
-        books.add(updated)
+        books[isbn] = updated
         return Result.success(updated)
     }
 
@@ -106,13 +100,10 @@ data class ReadingList(
             ?: return Result.failure("Book with ISBN $isbn not found")
 
         // Auto-create category if it doesn't exist
-        if (!categories.containsKey(categoryName)) {
-            categories[categoryName] = Category(categoryName)
-        }
+        ensureCategory(categoryName)
 
-        books.remove(book)
         val updated = book.withCategory(categoryName)
-        books.add(updated)
+        books[isbn] = updated
         return Result.success(updated)
     }
 
@@ -120,7 +111,8 @@ data class ReadingList(
 
     /**
      * Adds a category.
-     * @throws DuplicateCategoryException if the category already exists.
+     * Returns [Result.Failure] if the category already exists, the parent does not
+     * exist, or the hierarchy would become circular.
      */
     fun addCategory(category: Category): Result<Category> {
         if (categories.containsKey(category.name)) {
@@ -144,16 +136,20 @@ data class ReadingList(
     }
 
     /**
-     * Removes a category. Books in this category will be moved to "Uncategorized".
+     * Removes a category. Books in this category are moved to the default
+     * "Uncategorized" category, which is registered so it still appears in the list.
      */
     fun removeCategory(name: String): Result<Category> {
         val category = categories[name]
             ?: return Result.failure("Category '$name' not found")
 
-        // Move books to "Uncategorized"
-        books.filter { it.category == name }.forEach { book ->
-            books.remove(book)
-            books.add(book.withCategory("Uncategorized"))
+        // Move books to the default category
+        val movedBooks = books.values.filter { it.category == name }
+        movedBooks.forEach { book ->
+            books[book.isbn] = book.withCategory(DEFAULT_CATEGORY)
+        }
+        if (movedBooks.isNotEmpty()) {
+            ensureCategory(DEFAULT_CATEGORY)
         }
 
         // Update child categories to have no parent
@@ -204,36 +200,45 @@ data class ReadingList(
         return false
     }
 
+    /**
+     * Registers the category if it is not present yet.
+     */
+    private fun ensureCategory(name: String) {
+        if (!categories.containsKey(name)) {
+            categories[name] = Category(name)
+        }
+    }
+
     // ===== Query Operations =====
 
     /**
      * Returns all books in insertion order.
      */
-    fun getAllBooks(): List<Book> = books.toList()
+    fun getAllBooks(): List<Book> = books.values.toList()
 
     /**
      * Returns books in a specific category.
      */
     fun getBooksByCategory(categoryName: String): List<Book> =
-        books.filter { it.category == categoryName }.toList()
+        books.values.filter { it.category == categoryName }.toList()
 
     /**
      * Returns books with a specific status.
      */
     fun getBooksByStatus(status: BookStatus): List<Book> =
-        books.filter { it.status == status }.toList()
+        books.values.filter { it.status == status }.toList()
 
     /**
      * Returns books by author.
      */
     fun getBooksByAuthor(author: String): List<Book> =
-        books.filter { it.author.contains(author, ignoreCase = true) }.toList()
+        books.values.filter { it.author.contains(author, ignoreCase = true) }.toList()
 
     /**
      * Searches books by title or author.
      */
     fun searchBooks(query: String): List<Book> =
-        books.filter {
+        books.values.filter {
             it.title.contains(query, ignoreCase = true) ||
                 it.author.contains(query, ignoreCase = true)
         }.toList()
@@ -249,7 +254,7 @@ data class ReadingList(
      * Returns the number of books with a specific status.
      */
     fun getBookCountByStatus(status: BookStatus): Int =
-        books.count { it.status == status }
+        books.values.count { it.status == status }
 
     /**
      * Returns the number of categories.
@@ -266,4 +271,11 @@ data class ReadingList(
         "completed" to getBookCountByStatus(BookStatus.COMPLETED),
         "categories" to categories.size,
     )
+
+    companion object {
+        /**
+         * Name of the default category books are filed under when no category is given.
+         */
+        const val DEFAULT_CATEGORY: String = "Uncategorized"
+    }
 }

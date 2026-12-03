@@ -14,7 +14,7 @@
 
 ### 2. Domain Model（分支 `feature/domain-model`）
 - `Book`、`Category`、`ReadingList`、`BookStatus`、`Result`、异常层次
-- **MutableSet<Book>**：基于 ISBN 的 O(1) 查找与自动去重
+- **MutableMap<Long, Book>**：以 ISBN 为键，O(1) 查找并按键天然去重
 - **TreeMap（sortedMapOf）<String, Category>**：分类按名称字母排序
 
 ### 3. Persistence Layer（分支 `feature/persistence`）
@@ -24,7 +24,8 @@
 
 ### 4. CLI Interface（分支 `feature/cli-interface`）
 - `ReadingListService` 业务协调层
-- Clikt 命令：`book add/list/remove/update`、`category add/list`、`stats`
+- Clikt 命令：`book add/list/remove/update/move/search`、`category add/list/remove`、`stats`
+- `book update` 支持 `--status`、`--rating`、`--notes` 三个选项
 
 ### 5. Book Category Actions（分支 `feature/book-category-actions`）
 - `book move`：书籍在分类之间移动
@@ -35,11 +36,12 @@
 
 | 指标 | 数量 |
 |------|------|
-| 源代码 | 13 个 Kotlin 文件，1128 行 |
-| 测试代码 | 8 个 Kotlin 文件，1550 行 |
-| 总测试数 | 119 个，100% 通过 |
-| 行覆盖率（JaCoCo） | 86.0% |
-| 分支覆盖率 | 81.6% |
+| 源代码 | 13 个 Kotlin 文件，1154 行 |
+| 测试代码 | 8 个 Kotlin 文件，1663 行 |
+| 总测试数 | 129 个，100% 通过 |
+| 行覆盖率（JaCoCo） | 87.9% |
+| 分支覆盖率 | 77.8% |
+| 指令覆盖率 | 88.2% |
 | 特性分支 | 4 个 |
 | 静态分析 | Detekt 0 findings，Ktlint 0 violations |
 
@@ -53,8 +55,8 @@
 | ResultTest | 17 |
 | FileStorageTest | 9 |
 | ReadingListRepositoryTest | 9 |
-| ReadingListServiceTest | 19 |
-| CliCommandsTest | 12 |
+| ReadingListServiceTest | 26 |
+| CliCommandsTest | 15 |
 
 ## Git 分支结构
 
@@ -71,8 +73,8 @@ master (初始脚手架)
 
 ## 核心技术亮点
 
-- **数据结构**：`MutableSet<Book>` 高效查找去重；`TreeMap` 分类有序存储
-- **设计模式**：Repository 模式、Result 类型错误处理、sealed class 异常层次、Service 分层
+- **数据结构**：`MutableMap<Long, Book>` 按 ISBN 键值索引，支持高效查找与去重；`TreeMap` 分类有序存储
+- **设计模式**：Repository 模式、Result 类型错误处理、Service 分层；预期业务错误走 `Result.Failure`，异常层次仅在持久化边界保留 `PersistenceException`
 - **数据完整性**：原子写入、自动备份、损坏文件恢复
 - **工程实践**：单元测试覆盖 domain / persistence / service / CLI 解析；静态分析零未决问题
 
