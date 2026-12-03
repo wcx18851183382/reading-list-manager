@@ -12,9 +12,9 @@ All features are complete, tested, and pass static analysis.
 
 **Verified locally:**
 - `gradlew clean build` succeeds
-- 129 unit tests pass (0 failures, 0 errors)
+- 130 unit tests pass (0 failures, 0 errors)
 - Detekt: 0 unresolved findings; Ktlint: 0 violations
-- JaCoCo coverage: line 87.9%, instruction 88.2%, branch 77.8%; the 80% quality-gate threshold applies to instruction coverage.
+- JaCoCo coverage: line 87.9%, instruction 88.3%, branch 78.5%; the 80% quality-gate threshold applies to instruction coverage.
 
 ## 1. Create the GitHub Repository
 
@@ -66,7 +66,7 @@ Features:
 - Hierarchical category system with category removal
 - Persistent JSON storage with atomic writes and backup
 - Full CLI interface with status filtering
-- 129 unit tests with 100% pass rate"
+- 130 unit tests with 100% pass rate"
 
 git push origin v1.0.0
 ```

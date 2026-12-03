@@ -1,6 +1,7 @@
 package com.nuist.setu.readinglist.app
 
 import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.UsageError
 import com.github.ajalt.clikt.core.subcommands
 import com.github.ajalt.clikt.parameters.arguments.argument
 import com.github.ajalt.clikt.parameters.options.default
@@ -102,6 +103,10 @@ class UpdateBook(private val service: ReadingListService) : CliktCommand(
     private val notes by option("--notes", "-n", help = "Personal notes for the book")
 
     override fun run() {
+        if (status == null && rating == null && notes == null) {
+            throw UsageError("Provide at least one of --status, --rating or --notes to update the book.")
+        }
+
         status?.let {
             val result = service.updateBookStatus(isbn, it)
             if (result.isSuccess()) {

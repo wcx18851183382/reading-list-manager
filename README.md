@@ -19,7 +19,7 @@ A command-line application written in Kotlin for managing a personal reading lis
 - **Persistence Layer**: Repository pattern with file-based storage
 - **Service Layer**: Business logic coordination
 - **CLI Layer**: Command-line interface using Clikt
-- **Testing**: 129 unit tests with JUnit 5 + Kotest
+- **Testing**: 130 unit tests with JUnit 5 + Kotest
 
 ## Prerequisites
 
@@ -108,7 +108,7 @@ reading-list-manager/
 │   │   ├── service/          # Business logic
 │   │   ├── app/              # CLI application
 │   │   └── exception/        # Exception hierarchy
-│   └── test/kotlin/          # Test suite (129 tests)
+│   └── test/kotlin/          # Test suite (130 tests)
 ├── config/detekt/            # Static analysis config
 ├── gradle/wrapper/           # Gradle wrapper
 ├── build.gradle.kts          # Build configuration

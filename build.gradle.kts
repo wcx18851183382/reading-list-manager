@@ -74,6 +74,8 @@ tasks.jacocoTestReport {
 tasks.jacocoTestCoverageVerification {
     violationRules {
         rule {
+            // The JaCoCo limit defaults to the INSTRUCTION element; the 80%
+            // gate below therefore applies to instruction coverage.
             limit {
                 minimum = "0.80".toBigDecimal()
             }

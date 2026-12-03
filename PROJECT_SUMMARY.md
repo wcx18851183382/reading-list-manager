@@ -44,10 +44,10 @@
 |------|------|
 | 源代码 | 13 个 Kotlin 文件，1154 行 |
 | 测试代码 | 8 个 Kotlin 文件，1663 行 |
-| 总测试数 | 129 个，100% 通过 |
+| 总测试数 | 130 个，100% 通过 |
 | 行覆盖率（JaCoCo） | 87.9% |
-| 分支覆盖率 | 77.8% |
-| 指令覆盖率 | 88.2% |
+| 分支覆盖率 | 78.5% |
+| 指令覆盖率 | 88.3% |
 | 特性分支 | 4 个（另有 1 个修复分支） |
 | 静态分析 | Detekt 0 findings，Ktlint 0 violations |
 
@@ -62,7 +62,7 @@
 | FileStorageTest | 9 |
 | ReadingListRepositoryTest | 9 |
 | ReadingListServiceTest | 26 |
-| CliCommandsTest | 15 |
+| CliCommandsTest | 16 |
 
 ## Git 分支结构
 
