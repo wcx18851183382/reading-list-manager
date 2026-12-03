@@ -20,6 +20,7 @@ This project uses a branch-per-change workflow. Each feature was developed on a 
 - **`feature/cli-interface`**: Service layer and Clikt command-line interface.
 - **`feature/book-category-actions`**: Move a book between categories, remove a category, and filter books by reading status.
 - **`fix/cli-error-handling`**: Wire search and notes into the CLI, return validation and persistence failures as `Result.Failure`, index books by ISBN, and remove unused exception classes.
+- **`fix/update-empty-option`**: Reject `book update` when no update option is supplied; clarify the instruction-coverage quality gate.
 
 Each feature branch and the fix branch was opened as a GitHub Pull Request against `develop`, checked against the local test and analysis results, and merged back into `develop`, so the per-change integration history is preserved. Documentation-only revisions were committed directly to `develop` rather than opened as pull requests.
 
@@ -32,7 +33,8 @@ master (initial project scaffold)
        ├─ Pull Request #3  feature/persistence
        ├─ Pull Request #4  feature/cli-interface
        ├─ Pull Request #5  feature/book-category-actions
-       └─ Pull Request #6  fix/cli-error-handling
+       ├─ Pull Request #6  fix/cli-error-handling
+       └─ Pull Request #7  fix/update-empty-option
 ```
 
 ## Release Process

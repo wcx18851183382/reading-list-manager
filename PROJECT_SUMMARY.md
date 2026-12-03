@@ -38,17 +38,21 @@
 - 校验失败与持久化失败统一以 `Result.Failure` 返回，不再静默吞错
 - 书籍改为按 ISBN 键索引（`MutableMap`），精简未使用的异常类
 
+### 7. Update Option Guard（分支 `fix/update-empty-option`，PR #7）
+- `book update` 未提供任何更新选项（`--status`/`--rating`/`--notes`）时抛出用法错误，不再静默无响应
+- 在构建配置中注明 JaCoCo 80% 质量门槛作用于指令覆盖率（instruction）
+
 ## 项目统计（实测）
 
 | 指标 | 数量 |
 |------|------|
-| 源代码 | 13 个 Kotlin 文件，1154 行 |
-| 测试代码 | 8 个 Kotlin 文件，1663 行 |
+| 源代码 | 13 个 Kotlin 文件，1159 行 |
+| 测试代码 | 8 个 Kotlin 文件，1673 行 |
 | 总测试数 | 130 个，100% 通过 |
 | 行覆盖率（JaCoCo） | 87.9% |
 | 分支覆盖率 | 78.5% |
 | 指令覆盖率 | 88.3% |
-| 特性分支 | 4 个（另有 1 个修复分支） |
+| 特性分支 | 4 个（另有 2 个修复分支） |
 | 静态分析 | Detekt 0 findings，Ktlint 0 violations |
 
 ### 测试分布
@@ -73,10 +77,11 @@ master (初始脚手架)
        ├─ PR #3  feature/persistence
        ├─ PR #4  feature/cli-interface
        ├─ PR #5  feature/book-category-actions
-       └─ PR #6  fix/cli-error-handling
+       ├─ PR #6  fix/cli-error-handling
+       └─ PR #7  fix/update-empty-option
 ```
 
-4 个特性分支与 1 个修复分支分别通过 GitHub Pull Request 合并进入 `develop`（PR #2–#6），保留每次变更的集成历史。
+4 个特性分支与 2 个修复分支分别通过 GitHub Pull Request 合并进入 `develop`（PR #2–#7），保留每次变更的集成历史。
 
 ## 核心技术亮点
 

@@ -9,6 +9,7 @@ All features are complete, tested, and pass static analysis.
 - `develop` - integration branch containing all merged features
 - `feature/domain-model`, `feature/persistence`, `feature/cli-interface`, `feature/book-category-actions` - feature branches merged into `develop`
 - `fix/cli-error-handling` - fix branch merged into `develop` (PR #6)
+- `fix/update-empty-option` - fix branch merged into `develop` (PR #7)
 
 **Verified locally:**
 - `gradlew clean build` succeeds
@@ -41,6 +42,7 @@ git push -u origin feature/persistence
 git push -u origin feature/cli-interface
 git push -u origin feature/book-category-actions
 git push -u origin fix/cli-error-handling
+git push -u origin fix/update-empty-option
 ```
 
 ## 3. Create the Production Branch
