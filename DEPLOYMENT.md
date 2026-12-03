@@ -11,9 +11,9 @@ All features are complete, tested, and pass static analysis.
 
 **Verified locally:**
 - `gradlew clean build` succeeds
-- 119 unit tests pass (0 failures, 0 errors)
+- 129 unit tests pass (0 failures, 0 errors)
 - Detekt: 0 unresolved findings; Ktlint: 0 violations
-- JaCoCo line coverage: 86.0% (branch 81.6%)
+- JaCoCo line coverage: 87.9% (branch 77.8%)
 
 ## 1. Create the GitHub Repository
 
@@ -60,11 +60,11 @@ git checkout main
 git tag -a v1.0.0 -m "Release v1.0.0
 
 Features:
-- Book management (add, list, remove, update, move between categories)
+- Book management (add, list, remove, update status/rating/notes, move between categories, search)
 - Hierarchical category system with category removal
 - Persistent JSON storage with atomic writes and backup
 - Full CLI interface with status filtering
-- 119 unit tests with 100% pass rate"
+- 129 unit tests with 100% pass rate"
 
 git push origin v1.0.0
 ```
