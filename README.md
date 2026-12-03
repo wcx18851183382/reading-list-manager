@@ -130,7 +130,7 @@ This project uses a branch-per-change workflow: each feature was developed on it
 **Fix branch:**
 - CLI Error Handling (`fix/cli-error-handling`, PR #6) — search and notes wired into the CLI, validation and persistence failures surfaced as `Result.Failure`, ISBN-keyed book index, trimmed exception hierarchy.
 
-Changes were integrated into `develop` through pull requests #2 to #6.
+Feature and fix changes were integrated into `develop` through pull requests #2 to #6; later documentation-only revisions were committed directly to `develop`.
 
 ## Testing
 

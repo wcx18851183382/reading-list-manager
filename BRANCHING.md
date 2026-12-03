@@ -21,7 +21,7 @@ This project uses a branch-per-change workflow. Each feature was developed on a 
 - **`feature/book-category-actions`**: Move a book between categories, remove a category, and filter books by reading status.
 - **`fix/cli-error-handling`**: Wire search and notes into the CLI, return validation and persistence failures as `Result.Failure`, index books by ISBN, and remove unused exception classes.
 
-Each feature branch and the fix branch was opened as a GitHub Pull Request against `develop`, checked against the local test and analysis results, and merged back into `develop`, so the per-change integration history is preserved.
+Each feature branch and the fix branch was opened as a GitHub Pull Request against `develop`, checked against the local test and analysis results, and merged back into `develop`, so the per-change integration history is preserved. Documentation-only revisions were committed directly to `develop` rather than opened as pull requests.
 
 ## Integration History
 

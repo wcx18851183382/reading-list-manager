@@ -95,7 +95,7 @@ The clean clone must pass the build, all tests, Detekt, and Ktlint before submis
 
 ## Notes on the Workflow
 
-- Each feature branch and the fix branch was opened as a GitHub Pull Request against `develop` and merged after the local test and analysis checks passed, preserving the per-change history.
+- Each feature branch and the fix branch was opened as a GitHub Pull Request against `develop` and merged after the local test and analysis checks passed, preserving the per-change history. Documentation-only revisions were committed directly to `develop`.
 - The build output directory is redirected to an ASCII-only path (`~/rlm-build-output`) to
   avoid a Windows native-encoding issue with non-ASCII project paths in the Gradle test
   worker. Build artifacts are not committed to the repository.
