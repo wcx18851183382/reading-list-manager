@@ -66,7 +66,8 @@ master (初始脚手架)
        ├─ PR #2  feature/domain-model
        ├─ PR #3  feature/persistence
        ├─ PR #4  feature/cli-interface
-       └─ PR #5  feature/book-category-actions
+       ├─ PR #5  feature/book-category-actions
+       └─ PR #6  fix/cli-error-handling
 ```
 
 4 个特性分支分别通过 GitHub Pull Request 合并进入 `develop`，保留每个特性的集成历史。

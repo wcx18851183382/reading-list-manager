@@ -19,6 +19,7 @@ This project uses a feature-branch workflow. Each feature was developed on a ded
 - **`feature/persistence`**: File-based JSON storage, repository abstraction, backup and recovery.
 - **`feature/cli-interface`**: Service layer and Clikt command-line interface.
 - **`feature/book-category-actions`**: Move a book between categories, remove a category, and filter books by reading status.
+- **`fix/cli-error-handling`**: Wire search and notes into the CLI, return validation and persistence failures as `Result.Failure`, index books by ISBN, and remove unused exception classes.
 
 Each feature branch was opened as a GitHub Pull Request against `develop`, reviewed for changes and test results, and merged back into `develop`, so the per-feature integration history is preserved.
 
@@ -30,7 +31,8 @@ master (initial project scaffold)
        ├─ Pull Request #2  feature/domain-model
        ├─ Pull Request #3  feature/persistence
        ├─ Pull Request #4  feature/cli-interface
-       └─ Pull Request #5  feature/book-category-actions
+       ├─ Pull Request #5  feature/book-category-actions
+       └─ Pull Request #6  fix/cli-error-handling
 ```
 
 ## Release Process
