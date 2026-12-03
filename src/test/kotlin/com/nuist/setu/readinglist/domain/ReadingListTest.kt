@@ -205,6 +205,7 @@ class ReadingListTest {
         result.isSuccess() shouldBe true
         readingList.findCategory("Fiction") shouldBe null
         readingList.findBook(123L)?.category shouldBe "Uncategorized"
+        readingList.findCategory("Uncategorized") shouldBe Category("Uncategorized")
     }
 
     @Test

@@ -164,4 +164,38 @@ class CliCommandsTest {
             command.parse(listOf("123", "--status", "NOT_A_STATUS"))
         }
     }
+
+    @Test
+    fun `search command dispatches to service and returns matching books`() {
+        service.addBook("Clean Code", "Robert Martin", 123L)
+        service.addBook("Effective Kotlin", "Marcin Moskala", 456L)
+        val command = SearchBook(service)
+
+        command.parse(listOf("kotlin"))
+        command.run()
+
+        service.searchBooks("kotlin").size shouldBe 1
+        service.searchBooks("martin").size shouldBe 1
+    }
+
+    @Test
+    fun `update notes command dispatches to service`() {
+        service.addBook("Clean Code", "Robert Martin", 123L)
+        val command = UpdateBook(service)
+
+        command.parse(listOf("123", "--notes", "Good read"))
+        command.run()
+
+        service.listBooks().first().notes shouldBe "Good read"
+    }
+
+    @Test
+    fun `add book with blank title reports failure without throwing`() {
+        val command = AddBook(service)
+
+        command.parse(listOf("", "Author", "123"))
+        command.run()
+
+        service.listBooks() shouldBe emptyList()
+    }
 }

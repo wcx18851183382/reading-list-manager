@@ -31,39 +31,37 @@ class ReadingListService(private val repository: ReadingListRepository) {
     }
 
     // Book operations
-    fun addBook(title: String, author: String, isbn: Long, category: String = "Uncategorized"): Result<Book> {
-        val book = Book(title, author, isbn, category)
-        val result = readingList.addBook(book)
-        if (result.isSuccess()) {
-            save()
+
+    fun addBook(
+        title: String,
+        author: String,
+        isbn: Long,
+        category: String = ReadingList.DEFAULT_CATEGORY,
+    ): Result<Book> {
+        val book = try {
+            Book(title, author, isbn, category)
+        } catch (e: IllegalArgumentException) {
+            return Result.failure(e.message ?: "Invalid book input", e)
         }
-        return result
+        return readingList.addBook(book).persist()
     }
 
     fun removeBook(isbn: Long): Result<Book> {
-        val result = readingList.removeBook(isbn)
-        if (result.isSuccess()) {
-            save()
-        }
-        return result
+        return readingList.removeBook(isbn).persist()
     }
 
     fun listBooks(): List<Book> = readingList.getAllBooks()
 
     fun updateBookStatus(isbn: Long, status: BookStatus): Result<Book> {
-        val result = readingList.updateBookStatus(isbn, status)
-        if (result.isSuccess()) {
-            save()
-        }
-        return result
+        return readingList.updateBookStatus(isbn, status).persist()
     }
 
     fun updateBookRating(isbn: Long, rating: Int): Result<Book> {
-        val result = readingList.updateBookRating(isbn, rating)
-        if (result.isSuccess()) {
-            save()
-        }
-        return result
+        return readingList.updateBookRating(isbn, rating).persist()
+    }
+
+    fun updateBookNotes(isbn: Long, notes: String): Result<Book> {
+        return readingList.updateBookNotes(isbn, notes).persist()
     }
 
     fun searchBooks(query: String): List<Book> = readingList.searchBooks(query)
@@ -71,21 +69,18 @@ class ReadingListService(private val repository: ReadingListRepository) {
     fun listBooksByStatus(status: BookStatus): List<Book> = readingList.getBooksByStatus(status)
 
     fun moveBookToCategory(isbn: Long, category: String): Result<Book> {
-        val result = readingList.moveBookToCategory(isbn, category)
-        if (result.isSuccess()) {
-            save()
-        }
-        return result
+        return readingList.moveBookToCategory(isbn, category).persist()
     }
 
     // Category operations
+
     fun addCategory(name: String, description: String? = null, parent: String? = null): Result<Category> {
-        val category = Category(name, description, parent)
-        val result = readingList.addCategory(category)
-        if (result.isSuccess()) {
-            save()
+        val category = try {
+            Category(name, description, parent)
+        } catch (e: IllegalArgumentException) {
+            return Result.failure(e.message ?: "Invalid category input", e)
         }
-        return result
+        return readingList.addCategory(category).persist()
     }
 
     fun listCategories(): List<Category> = readingList.getAllCategories()
@@ -93,15 +88,25 @@ class ReadingListService(private val repository: ReadingListRepository) {
     fun getRootCategories(): List<Category> = readingList.getRootCategories()
 
     fun removeCategory(name: String): Result<Category> {
-        val result = readingList.removeCategory(name)
-        if (result.isSuccess()) {
-            save()
-        }
-        return result
+        return readingList.removeCategory(name).persist()
     }
 
     // Statistics
+
     fun getStatistics(): Map<String, Int> = readingList.getStatistics()
 
     fun getCurrentReadingList(): ReadingList = readingList
+
+    /**
+     * Persists the current state after a successful domain change. If the save
+     * fails, the persistence [Result.Failure] is returned instead of silently
+     * reporting success, so the CLI can surface the data-loss risk to the user.
+     */
+    private fun <T> Result<T>.persist(): Result<T> = when (this) {
+        is Result.Success -> when (val saved = save()) {
+            is Result.Success -> this
+            is Result.Failure -> saved
+        }
+        is Result.Failure -> this
+    }
 }
