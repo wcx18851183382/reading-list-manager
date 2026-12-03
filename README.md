@@ -175,6 +175,23 @@ Data is stored in `~/.reading-list/reading-list.json` with:
 - **Coverage**: JaCoCo
 - **Distribution**: Shadow plugin for fat JAR
 
+## Third-party Libraries and References
+
+The following open-source libraries and tools are used in this project. Versions are pinned in `build.gradle.kts`; the source links point to the official project repositories or sites.
+
+| Library / Tool | Version | Role | Source |
+| --- | --- | --- | --- |
+| Kotlin | 2.0.0 | Implementation language | https://kotlinlang.org |
+| Gradle | 9.6.1 (wrapper) | Build system | https://gradle.org |
+| Clikt | 4.2.0 | CLI argument parsing | https://github.com/ajalt/clikt |
+| kotlinx.serialization | 1.6.0 | JSON serialization | https://github.com/Kotlin/kotlinx.serialization |
+| JUnit Jupiter | 5.10.0 | Test runner | https://github.com/junit-team/junit5 |
+| Kotest | 5.8.0 | Test assertions | https://github.com/kotest/kotest |
+| Detekt | 1.23.4 | Kotlin static analysis | https://github.com/detekt/detekt |
+| Ktlint | 11.6.1 | Code style check | https://github.com/pinterest/ktlint |
+| JaCoCo | bundled | Coverage reporting | https://www.jacoco.org |
+| Shadow | 9.3.0 | Fat JAR packaging | https://github.com/GradleUp/shadow |
+
 ## Reflection
 
 Using this toolchain changed how the work is done in a few concrete ways:
