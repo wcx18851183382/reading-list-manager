@@ -156,6 +156,16 @@ class CliCommandsTest {
     }
 
     @Test
+    fun `update book without any option raises usage error`() {
+        service.addBook("Clean Code", "Robert Martin", 123L)
+        val command = UpdateBook(service)
+
+        assertThrows<UsageError> {
+            command.parse(listOf("123"))
+        }
+    }
+
+    @Test
     fun `update book rejects an invalid status string`() {
         service.addBook("Clean Code", "Robert Martin", 123L)
         val command = UpdateBook(service)
